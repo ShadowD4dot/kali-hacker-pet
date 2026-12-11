@@ -3,7 +3,7 @@
 Mascota de terminal en **pixel art** (RPG 2D retro, verde neón / negro / gris) para Kali Linux.
 Aparece al abrir una terminal y comenta tus comandos con humor sarcástico. Python (solo librería estándar) + hooks seguros para **Zsh** (shell por defecto de Kali) y **Bash**.
 
-![HACKER-BOT con capucha y portátil verde en pixel art](assets/hacker-bot.png)
+![HACKER-BOT en la terminal con barras de HP, MP y XP y un saludo a d4dot](assets/hacker-bot.png)
 
 ## Instalación (sin root)
 
