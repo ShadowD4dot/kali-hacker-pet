@@ -1,6 +1,30 @@
 """Spanish phrase bank. Keys: category, or 'category:tag' for tag-specific pools."""
 
 PHRASES = {
+    "storage": [
+        'Un porcentaje cuenta media historia. ¿Qué volumen estás mirando?',
+        'Los discos también tienen aforo.',
+    ],
+    "process": [
+        'La lista cambia mientras la lees.',
+        'Una foto del sistema dura lo que tarda en llegar el siguiente proceso.',
+    ],
+    "archive": [
+        'Antes de dar por cerrado el paquete, mira qué lleva dentro.',
+        'Comprimir un lunes entero sería mi función favorita.',
+    ],
+    "services": [
+        'El reloj del sistema y el del informe deberían contar la misma historia.',
+        'Cada servicio tiene su turno y su diario.',
+    ],
+    "search": [
+        'Una ruta absoluta ahorra bastantes adivinanzas.',
+        'Entre dos coincidencias, el directorio padre puede desempatar.',
+    ],
+    "build": [
+        'El primer diagnóstico suele ahorrar más tiempo que el último.',
+        'Hasta los binarios empezaron siendo texto.',
+    ],
     "nmap": [
         "Nmap: mirar sin tocar... hasta que el IDS opina lo contrario.",
         "Ese escaneo va a dejar más logs que una fiesta universitaria.",

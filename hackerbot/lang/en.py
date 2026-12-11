@@ -1,6 +1,30 @@
 """English phrase bank (same keys as es.py)."""
 
 PHRASES = {
+    "storage": [
+        'A percentage tells half the story. Which volume are you looking at?',
+        'Disks have a seating capacity too.',
+    ],
+    "process": [
+        'The list changes while you read it.',
+        'A system snapshot lasts until the next process arrives.',
+    ],
+    "archive": [
+        'Before sealing the parcel, check what is inside.',
+        'Compressing an entire Monday would be my favourite feature.',
+    ],
+    "services": [
+        'The system clock and the report should tell the same story.',
+        'Every service has its shift and its journal.',
+    ],
+    "search": [
+        'An absolute path saves a lot of guessing.',
+        'Between two matches, the parent directory can break the tie.',
+    ],
+    "build": [
+        'The first diagnostic often saves more time than the last.',
+        'Even binaries started out as text.',
+    ],
     "nmap": [
         "Nmap: look but don't touch... until the IDS disagrees.",
         "That scan will leave more logs than a college party.",

@@ -38,6 +38,12 @@ _GROUPS = {
     "net": "curl wget ifconfig ip ss netstat dig nslookup host traceroute tracepath mtr whois arp route nmcli iwconfig",
     "pkg": "apt apt-get aptitude dpkg pip pip3 pipx gem npm yarn cargo snap flatpak",
     "editor": "nano vi vim nvim emacs micro code subl gedit mousepad",
+    "storage": "df du lsblk blkid findmnt mountpoint ncdu smartctl lsscsi",
+    "process": "ps top htop btop pstree pgrep pidof uptime free vmstat",
+    "archive": "tar gzip gunzip zip unzip xz unxz bzip2 bunzip2 zstd",
+    "services": "systemctl journalctl service timedatectl hostnamectl loginctl systemd-analyze dmesg",
+    "search": "find fd fdfind locate plocate whereis which realpath readlink stat",
+    "build": "make cmake ninja gcc g++ clang clang++ javac meson ctest",
     "nmap": "nmap zenmap",
     "recon": ("masscan rustscan zmap dnsenum dnsrecon fierce theharvester recon-ng amass subfinder "
               "sublist3r enum4linux enum4linux-ng smbmap smbclient rpcclient ldapsearch snmpwalk "

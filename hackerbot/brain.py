@@ -28,7 +28,7 @@ def load_bank(language: str, character: str = "") -> Dict[str, List[str]]:
             personal = dialogue.options(character, topic, language)
             if topic == "generic":
                 bank[topic] = list(pet.voice[language])
-            elif topic in dialogue.LINES[character]:
+            elif topic in dialogue.LINES[character] and topic not in dialogue.SYSTEM_TOPICS:
                 bank[topic] = personal
             else:
                 aside = dialogue.line(character, "aside", language)

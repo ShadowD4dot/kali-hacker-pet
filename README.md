@@ -88,6 +88,8 @@ Desactivar solo en la sesión actual: `export HACKERBOT_DISABLE=1`.
 
 **Frases propias:** `~/.config/hackerbot/phrases.json` → `{"nmap": ["mi frase"], "git": ["otra"]}` (se suman a las integradas; se sanean caracteres de control).
 
+Usa `hackerbot commands` para ver el catálogo o `hackerbot commands storage` para consultar una categoría. Las mascotas también comentan sobre almacenamiento (`df`), procesos (`htop`), archivos comprimidos (`tar`), servicios (`journalctl`), búsquedas (`find`) y compilación (`make`). Puedes escuchar una muestra con `hackerbot say build`.
+
 **Qué reconoce:** `nmap ls cd pwd whoami sudo git python ping ssh clear` + `rm`, lectura (`cat grep…`), red (`curl ip…`), paquetes (`apt pip`), editores,
 y ~100 herramientas de ciberseguridad agrupadas en `recon / exploit / bruteforce / web / wireless / sniff / shell / security`.
 Entiende `sudo -u x nmap`, `FOO=1 ls`, `/usr/bin/nmap`, `cd x && nmap y`, `curl … | bash`, alias típicos (`ll`, `la`).

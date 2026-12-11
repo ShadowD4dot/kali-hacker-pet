@@ -1,8 +1,16 @@
 """Bilingual dialogue written for each terminal companion."""
 
 # Each pair contains the Spanish line and its English counterpart.
+SYSTEM_TOPICS = ('storage', 'process', 'archive', 'services', 'search', 'build')
+
 LINES = {
     "hackerbot": {
+        "storage": ('Anota el volumen junto al espacio libre; mañana harán falta los dos.', 'Write the volume beside the free space. Tomorrow we will need both.'),
+        "process": ('Ponle hora a esa muestra antes de citarla en el informe.', 'Timestamp that sample before citing it in the report.'),
+        "archive": ('Mi copia favorita es la que ya he probado a abrir.', 'My favourite backup is the one I have actually opened.'),
+        "services": ('Servicio, hora y síntoma. Ya tenemos el inicio de una buena nota.', 'Service, time and symptom. A good note starts there.'),
+        "search": ('Encontrado es una cosa. Poder volver a encontrarlo cuenta doble.', 'Finding it counts once. Finding it again counts double.'),
+        "build": ('Guarda la versión del compilador con la receta.', 'Keep the compiler version with the recipe.'),
         "ls": ("Primera página del informe: qué había aquí cuando llegamos.", "First page of the report: what was here when we arrived."),
         "git": ("Si mañana me preguntan qué cambió, quiero poder señalar un commit.", "If they ask what changed tomorrow, I want a commit I can point to."),
         "notfound": ("Ese comando no figura en el reparto. ¿Nombre mal escrito o paquete pendiente?", "That command missed roll call. Typo or missing package?"),
@@ -13,6 +21,12 @@ LINES = {
         "aside": ("Eso va a la libreta.", "That's going in the notebook."),
     },
     "nil": {
+        "storage": ('Un disco vacío sigue ocupando espacio en el escritorio. Inquietante.', 'An empty disk still takes up desk space. Unsettling.'),
+        "process": ('Busco mi PID. Crisis de identidad en curso.', 'Looking for my PID. Identity crisis in progress.'),
+        "archive": ('Por fin una caja donde guardar mis punteros sueltos.', 'Finally, a box for all my loose pointers.'),
+        "services": ('Mi servicio ideal duerme hasta que alguien lo referencia.', 'My ideal service sleeps until someone references it.'),
+        "search": ('Si aparece null, dile que su primo preguntó por él.', 'If you find null, tell it its cousin asked about it.'),
+        "build": ('El compilador y yo discrepamos sobre el significado de existir.', 'The compiler and I disagree on what it means to exist.'),
         "ls": ("Una lista. Al fin una estructura de datos con la que puedo hablar.", "A list. Finally, a data structure I can talk to."),
         "git": ("Un árbol cuyas ramas tienen padres. Mi árbol familiar también necesita documentación.", "A tree whose branches have parents. My family tree needs documentation too."),
         "notfound": ("Busqué ese nombre en PATH. Nuestra relación sigue siendo null.", "I looked up that name in PATH. Our relationship is still null."),
@@ -23,6 +37,12 @@ LINES = {
         "aside": ("Lo archivaré en memoria volátil.", "I'll file that in volatile memory."),
     },
     "shade": {
+        "storage": ('Marca los puntos de montaje en el plano.', 'Mark the mount points on the map.'),
+        "process": ('Una mirada al reparto antes de abrir el telón.', 'A glance at the cast before the curtain rises.'),
+        "archive": ('Etiqueta el paquete. Dos cajas iguales invitan a errores.', 'Label the parcel. Two identical boxes invite mistakes.'),
+        "services": ('Escucha al servicio antes de tocar el interruptor.', 'Listen to the service before touching its switch.'),
+        "search": ('Dos rutas parecidas. Mira la última puerta.', 'Two similar paths. Check the last door.'),
+        "build": ('Ensayo en el laboratorio antes de salir a escena.', 'Rehearse in the lab before stepping on stage.'),
         "ls": ("Primero el plano de la sala. Después, las preguntas.", "First the floor plan. Questions later."),
         "git": ("Un diff pequeño. Hasta con la luz apagada podría revisarlo. Prefiero encenderla.", "Give me a small diff. I could review it in the dark. I'd still turn the light on."),
         "notfound": ("Llamaste por un alias. Aquí nadie responde a ese nombre.", "You called an alias. Nobody here answers to that name."),
@@ -33,6 +53,12 @@ LINES = {
         "aside": ("Mensaje recibido. Cambio.", "Copy that. Over."),
     },
     "azure": {
+        "storage": ('De guardia me importa cuánto margen queda para los logs.', 'On shift I care how much room is left for logs.'),
+        "process": ('Un pico aislado merece otra muestra antes de despertar al equipo.', 'One spike deserves a second sample before waking the team.'),
+        "archive": ('¿Podría restaurarlo el turno de noche con tus notas?', 'Could the night shift restore it using your notes?'),
+        "services": ('Me quedo con la primera incidencia de la secuencia.', 'I want the earliest incident in the sequence.'),
+        "search": ('Dime dónde quedó ese archivo para la nota de relevo.', 'Tell me where that file went for the handover note.'),
+        "build": ('Una compilación repetible me deja dormir durante la guardia.', 'A repeatable build lets me sleep when I am on call.'),
         "ls": ("Inventario de guardia. ¿Reconocerías aquí un archivo recién llegado?", "Shift inventory. Would you recognise a new arrival here?"),
         "git": ("Gracias por el historial. La guardia de madrugada también merece contexto.", "Thanks for the history. The night shift deserves context too."),
         "notfound": ("Antes de abrir una incidencia, comprobaría el nombre y el PATH.", "Before I open a ticket, I'd check the spelling and PATH."),
@@ -43,6 +69,12 @@ LINES = {
         "aside": ("Me lo llevo al relevo.", "I'll bring that to handover."),
     },
     "visor": {
+        "storage": ('Compararía el mismo volumen a la misma hora mañana.', 'I would compare the same volume at the same time tomorrow.'),
+        "process": ('Me interesa el padre del proceso tanto como el hijo.', 'I care about the parent process as much as the child.'),
+        "archive": ('Un nombre de archivo es una pista; el contenido decide.', 'A filename is a clue. The contents decide.'),
+        "services": ('Ordena los eventos por hora y mira cuál precede al síntoma.', 'Order events by time and see which precedes the symptom.'),
+        "search": ('Dos coincidencias ya dan material para una comparación.', 'Two matches already give us something to compare.'),
+        "build": ('Si cambia el resultado, compara primero las entradas.', 'If the result changes, compare the inputs first.'),
         "ls": ("Misma carpeta, otra mirada. ¿Qué esperarías encontrar y qué te sorprendería?", "Same directory, fresh eyes. What belongs here and what would surprise you?"),
         "git": ("Me interesa la cronología. Entre dos commits suele caber una buena pregunta.", "I'm interested in the timeline. There's usually a good question between two commits."),
         "notfound": ("Dos hipótesis: nombre incorrecto o ruta ausente. Una comprobación por vez.", "Two hypotheses: wrong name or missing path. One check at a time."),
@@ -53,6 +85,12 @@ LINES = {
         "aside": ("Queda como pista.", "I'll keep it as a lead."),
     },
     "rookie": {
+        "storage": ('Ya distingo el tamaño del disco del espacio que queda. ¡Progreso!', 'I can tell disk size from remaining space now. Progress!'),
+        "process": ('Busqué quién estaba mirando los procesos y me encontré a mí.', 'I went looking for the process watcher and found myself.'),
+        "archive": ('Hoy miro el contenido antes de descomprimirlo en mi escritorio.', 'Today I check the contents before unpacking onto my desktop.'),
+        "services": ('Antes preguntaba si estaba encendido. Ahora también leo el diario.', 'I used to ask if it was on. Now I read the journal too.'),
+        "search": ('¡Lo encontré! Voy a copiar la ruta antes de volver a perderlo.', 'Found it! Copying the path before I lose it again.'),
+        "build": ('Creía que make también hacía café. Una cosa cada vez.', 'I thought make made coffee too. One thing at a time.'),
         "ls": ("¡Ese sí me lo sé! Abro la carpeta con los ojos, sin tocar nada.", "I know this one! Open the folder with my eyes, no touching."),
         "git": ("Iba a llamarlo final_final_2. Luego me acordé de para qué sirve Git.", "I was going to call it final_final_2. Then I remembered what Git does."),
         "notfound": ("Voy a contar las letras otra vez. Ayer escribí pyhton tres veces seguidas.", "Let me count the letters again. Yesterday I typed pyhton three times in a row."),

@@ -146,6 +146,14 @@ def cmd_banner_toggle(args) -> int:
     return _set("banner", args.value == "on")
 
 
+def cmd_commands(args):
+    from .classify import _GROUPS
+    for category, names in sorted(_GROUPS.items()):
+        if args.category is None or args.category == category:
+            print(f"{category}: {names}")
+    return 0
+
+
 def cmd_say(args) -> int:
     cfg = config.load()
     cfg["character"] = cfg["character"] or characters.DEFAULT_ID
@@ -221,6 +229,7 @@ HELP = """HACKER-BOT - tiny pixel-art terminal companion
   hackerbot lang es|en        phrase language
   hackerbot color <mode>      auto | truecolor | 256 | ansi | none
   hackerbot banner [on|off]   show the character now / toggle it at shell start
+  hackerbot commands [category] list recognised command names
   hackerbot talk                chat with your current character
   hackerbot mission             get a short personal challenge
   hackerbot say [category]    preview a random phrase (nmap, ls, git, ...)
@@ -249,6 +258,10 @@ def build_parser() -> argparse.ArgumentParser:
         s = sub.add_parser(name); s.add_argument("value"); s.set_defaults(func=cmd_choice(key))
     for command in ("talk", "mission"):
         sub.add_parser(command).set_defaults(func=cmd_say, category=command)
+    from .classify import _GROUPS
+    listing = sub.add_parser("commands")
+    listing.add_argument("category", nargs="?", choices=sorted(_GROUPS))
+    listing.set_defaults(func=cmd_commands)
     pet = sub.add_parser("character")
     pet.add_argument("value", nargs="?")
     pet.set_defaults(func=lambda args: choose_character(args.value))
