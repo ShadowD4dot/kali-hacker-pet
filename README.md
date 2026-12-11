@@ -43,22 +43,32 @@ Aprendiz entusiasta. Admite sus metidas de pata y convierte cada error de termin
 
 ## Instalación (sin root)
 
+Desde Kali, clona el repositorio con una cuenta que tenga acceso y ejecuta el instalador con tu usuario habitual.
+
 ```bash
-tar xzf kali-hacker-pet.tar.gz && cd kali-hacker-pet
-./install.sh                 # detecta ~/.zshrc y ~/.bashrc
-# opciones: --shell zsh|bash|all   --no-rc (no toca tus rc)
-exec $SHELL                  # o abre una terminal nueva
+git clone https://github.com/ShadowD4dot/kali-hacker-pet.git
+cd kali-hacker-pet
+bash install.sh
 ```
 
-El instalador: copia el programa a `~/.local/share/hackerbot`, crea `~/.config/hackerbot/config.json`,
-hace **backup** de tu rc (`~/.zshrc.hackerbot-backup-<fecha>` y una copia original `~/.zshrc.hackerbot-original`)
-y añade **un único bloque** entre `# >>> hackerbot >>>` y `# <<< hackerbot <<<`. Es idempotente.
+Si tienes el archivo `kali-hacker-pet.zip` distribuido con el proyecto, extráelo con `unzip kali-hacker-pet.zip`, entra en `kali-hacker-pet` y ejecuta `bash install.sh`. Si descargaste el ZIP desde GitHub, entra en la carpeta extraída que contiene `install.sh`.
+
+El instalador copia el programa a `~/.local/share/hackerbot`, guarda una copia de los archivos de inicio de shell que modifica y crea la configuración si hace falta. Abre una terminal nueva para elegir tu mascota. Puedes limitar la instalación a Zsh con `bash install.sh --shell zsh` o a Bash con `bash install.sh --shell bash`.
+
+Para actualizar una instalación hecha desde Git, ejecuta estos comandos dentro del clon y abre otra terminal.
+
+```bash
+git pull --ff-only
+bash install.sh
+```
 
 ## Personajes y animaciones
 
 Al abrir la primera terminal con el banner activo, elige del 1 al 6 o pulsa Enter para usar HACKER-BOT. La elección se guarda para las siguientes sesiones. Usa `hackerbot character` para volver al menú o `hackerbot character 3` para cambiar directamente. Cada personaje tiene su propio retrato, título y frases de presentación.
 
 En terminales UTF-8 con 256 colores o truecolor, el banner incluye una breve entrada animada. Puedes desactivarla con `hackerbot animation off` y recuperarla con `hackerbot animation on`. Usa `hackerbot style bubble` para ver el retrato junto a los comentarios.
+
+Al escribir `clear` en una terminal con la mascota activa, el personaje vuelve a aparecer antes del siguiente prompt.
 
 ### Diálogos de la mascota
 
@@ -83,16 +93,26 @@ La mascota elegida comenta según su personalidad, el comando y su resultado. Po
 
 Desactivar solo en la sesión actual: `export HACKERBOT_DISABLE=1`.
 
-**Frecuencia:** por defecto 35 %. Las herramientas de seguridad (nmap, msfconsole, hydra, sqlmap…) tienen el doble de probabilidad
-(`security_boost`). Un `command not found` (127), `Ctrl+C` (130) o `rm -rf /` casi siempre reciben comentario. Nunca repite las últimas frases usadas.
+La frecuencia base es del 35 %. La categoría y el resultado del comando ajustan la probabilidad de recibir un comentario. Con `hackerbot freq 0` se silencian los comentarios automáticos. Puedes seguir consultando frases con `hackerbot say`.
 
 **Frases propias:** `~/.config/hackerbot/phrases.json` → `{"nmap": ["mi frase"], "git": ["otra"]}` (se suman a las integradas; se sanean caracteres de control).
 
-Usa `hackerbot commands` para ver el catálogo o `hackerbot commands storage` para consultar una categoría. Las mascotas también comentan sobre almacenamiento (`df`), procesos (`htop`), archivos comprimidos (`tar`), servicios (`journalctl`), búsquedas (`find`) y compilación (`make`). Puedes escuchar una muestra con `hackerbot say build`.
+## Comandos reconocidos
 
-**Qué reconoce:** `nmap ls cd pwd whoami sudo git python ping ssh clear` + `rm`, lectura (`cat grep…`), red (`curl ip…`), paquetes (`apt pip`), editores,
-y ~100 herramientas de ciberseguridad agrupadas en `recon / exploit / bruteforce / web / wireless / sniff / shell / security`.
-Entiende `sudo -u x nmap`, `FOO=1 ls`, `/usr/bin/nmap`, `cd x && nmap y`, `curl … | bash`, alias típicos (`ll`, `la`).
+El catálogo incluye **295 nombres de comandos y alias en 30 categorías**. Consulta la lista con `hackerbot commands` o filtra por categoría con `hackerbot commands process`. Para escuchar un diálogo sin ejecutar la herramienta, usa `hackerbot say process`.
+
+La última ampliación incorpora **57 comandos y 48 frases en español**, también disponibles en inglés. Cada mascota tiene una respuesta propia para cada una de estas seis categorías.
+
+| Tarea | Categoría | Comandos que reconoce |
+|---|---|---|
+| Almacenamiento | `storage` | `df`, `du`, `lsblk`, `blkid`, `findmnt`, `mountpoint`, `ncdu`, `smartctl`, `lsscsi` |
+| Procesos | `process` | `ps`, `top`, `htop`, `btop`, `pstree`, `pgrep`, `pidof`, `uptime`, `free`, `vmstat` |
+| Archivos comprimidos | `archive` | `tar`, `gzip`, `gunzip`, `zip`, `unzip`, `xz`, `unxz`, `bzip2`, `bunzip2`, `zstd` |
+| Servicios y registros | `services` | `systemctl`, `journalctl`, `service`, `timedatectl`, `hostnamectl`, `loginctl`, `systemd-analyze`, `dmesg` |
+| Búsqueda y rutas | `search` | `find`, `fd`, `fdfind`, `locate`, `plocate`, `whereis`, `which`, `realpath`, `readlink`, `stat` |
+| Compilación y pruebas | `build` | `make`, `cmake`, `ninja`, `gcc`, `g++`, `clang`, `clang++`, `javac`, `meson`, `ctest` |
+
+El catálogo también cubre navegación, Git, Python, paquetes, editores, redes y herramientas de seguridad. Reconoce formas habituales como `/usr/bin/git status`, `sudo systemctl status` y `ll`.
 
 ## Diseño visual
 
@@ -107,7 +127,7 @@ Entiende `sudo -u x nmap`, `FOO=1 ls`, `/usr/bin/nmap`, `cd x && nmap y`, `curl 
 | Contraseñas, tokens, hosts en argumentos | El evento (`classify.py`) solo contiene categorías/etiquetas **constantes**; ningún token del usuario se copia ni se imprime. Flags comparados con listas fijas, valores tras `=` ignorados. Comandos desconocidos nunca se nombran. |
 | Exposición vía `ps` / `/proc` | La línea viaja por **stdin** (pipe), jamás por argv. |
 | Recolección / red | Cero imports de red, cero logs. El único estado en disco son ids de frases (`recent.json`, 0600), sin comandos. |
-| Romper comandos / scripts | Solo shells **interactivas con TTY**; se ejecuta *después* del comando (no lo envuelve, no lo ejecuta ni modifica argumentos); `$?` guardado y restaurado; todo error se silencia. |
+| Romper comandos / scripts | Solo shells **interactivas con TTY**; la reacción se calcula después del comando. Para redibujar el personaje, la integración llama a `clear` con sus argumentos originales; `$?` guardado y restaurado; todo error se silencia. |
 | Inyección de escapes de terminal | Frases y config sanitizadas (control chars, bidi); config limitada a 64 KB y propiedad del usuario. |
 | Hijacking de Python | `python3 -S -E -s` ruta absoluta `/usr/bin/python3`; ignora `PYTHON*`, site-packages de usuario y el CWD. |
 | Comandos con espacio inicial / ignorados por HISTCONTROL | Bash no reacciona (no aparecen en el historial). |
