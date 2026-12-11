@@ -3,7 +3,43 @@
 Mascota de terminal en **pixel art** (RPG 2D retro, verde neón / negro / gris) para Kali Linux.
 Aparece al abrir una terminal y comenta tus comandos con humor sarcástico. Python (solo librería estándar) + hooks seguros para **Zsh** (shell por defecto de Kali) y **Bash**.
 
-![HACKER-BOT en la terminal con barras de HP, MP y XP y un saludo a d4dot](assets/hacker-bot.png)
+## Galería de mascotas
+
+### HACKER-BOT
+
+Pentester metódico y sarcástico. Antes de probar algo, delimita el alcance y abre la libreta.
+
+![HACKER-BOT en la terminal con sus barras y su diálogo](assets/hacker-bot.png)
+
+### N1L.EXE
+
+Un puntero nulo con humor seco. Interpreta el mundo en referencias, excepciones y valores que faltan.
+
+![N1L.EXE en la terminal con sus barras y su diálogo](assets/nil.png)
+
+### SHADE
+
+Especialista del equipo rojo. Habla poco, estudia el terreno y siempre tiene presente dónde termina el ejercicio.
+
+![SHADE en la terminal con sus barras y su diálogo](assets/shade.png)
+
+### AZURE
+
+Analista del equipo azul. Cuida los registros, cuestiona las alertas y deja buenas notas para el relevo.
+
+![AZURE en la terminal con sus barras y su diálogo](assets/azure.png)
+
+### VISOR
+
+Cazador de amenazas paciente. Formula hipótesis y busca una segunda observación antes de llamar anomalía a una pista.
+
+![VISOR en la terminal con sus barras y su diálogo](assets/visor.png)
+
+### ROOKIE
+
+Aprendiz entusiasta. Admite sus metidas de pata y convierte cada error de terminal en una pregunta nueva.
+
+![ROOKIE en la terminal con sus barras y su diálogo](assets/rookie.png)
 
 ## Instalación (sin root)
 
